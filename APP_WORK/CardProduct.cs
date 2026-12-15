@@ -13,8 +13,10 @@ namespace APP_WORK
         public string manu;
         public string photo;
         public int totalQuant;
-        public int totalSize;
         public string cat;
+        public string scat;
+        public string descr;
+
         public decimal price;
         public decimal priceFirst;
 
@@ -22,15 +24,12 @@ namespace APP_WORK
         {
             InitializeComponent();
         }
+
         public void SetLabels()
         {
             label1.Text = $"{manu} | {prodName}";
 
-            label6.Visible = false;
-
-            label8.Visible = false;
-
-            label2.Text = totalSize > 5 ? "Количество товаров на складе: много" : "Количество товаров на складе: мало";
+            label2.Text = totalQuant > 5 ? "Количество: много" : "Количество: мало";
 
             label3.Text = $"Состав: {consist}";
 
@@ -54,7 +53,7 @@ namespace APP_WORK
 
             if (totalQuant <= 3)
             {
-                this.BackColor = Color.Red;
+                this.BackColor = ColorTranslator.FromHtml("#FF8080");
             }
 
             pictureBox1.ImageLocation = Path.Combine(Application.StartupPath, @"../../Properties", photo);
